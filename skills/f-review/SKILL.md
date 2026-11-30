@@ -1,13 +1,13 @@
 ---
 name: f-review
-description: Review selected changes and remove unnecessary abstractions through verified ablation experiments.
+description: Review selected changes, verify failures through adversarial review, and remove unnecessary abstractions through ablation experiments.
 disable-model-invocation: true
 argument-hint: "[commit | range | staged | unstaged]"
 ---
 
 # f-review
 
-Review one pinned change set with the `codebase-design`, `code-review`, and `ponytail-review` skills, then apply only simplifications that an ablation shows are safe.
+Review one pinned change set with the `codebase-design`, `code-review`, and `ponytail-review` skills. Run an adversarial pass before applying any simplifications that an ablation shows are safe.
 
 Invocation arguments, if any: $ARGUMENTS
 
@@ -32,8 +32,14 @@ An explicit review-only request limits this workflow to findings. If the user as
    - Read that skill's `DEEPENING.md` when assessing a candidate that combines modules or moves a seam, to determine its dependency and testing strategy.
    - Read its `DESIGN-IT-TWICE.md` only when the user requests alternative interfaces. Any delegation remains subject to the active agent policy.
 3. Use the user's request as the spec when it states the required behavior. Otherwise, search issue references and relevant repository specs with available tools. A missing issue-tracker setup file does not block review. If no source is available, mark Spec as unavailable and continue the supported axes.
-4. Keep review agents read-only. Use parallel Standards and Spec reviews when the active agent policy permits, respecting its role and concurrency limits. If a referenced skill or independent agent is unavailable, disclose the missing stage and perform the supported review in the primary agent; do not claim an independent pass or install tooling to obtain one.
+4. Keep the original worktree, Git index, and pinned snapshot read-only during review. Use parallel Standards and Spec reviews when the active agent policy permits, respecting its role and concurrency limits. If a referenced skill or independent agent is unavailable, disclose the missing stage and perform the supported review in the primary agent; do not claim an independent pass or install tooling to obtain one.
 5. Keep the Standards, Spec, Ponytail, and Design findings separate. Use only unnecessary complexity introduced by the selected change set as ablation candidates. Exclude explicit requirements and behavior needed for correctness, security, compatibility, accessibility, or data-loss prevention. Report design changes beyond this scope as recommendations.
+
+## Run adversarial review
+
+1. State what the pinned change is supposed to do using the spec or an existing behavior contract. Choose concrete inputs or states that could expose a failure in the changed code, such as a boundary input or a retry after partial failure. If independent reviewers are available and permitted, give each the pinned scope and expected behavior and assign different failure scenarios. Otherwise, run the pass yourself.
+2. Probe the real code in the pinned after snapshot with a focused test, a repro script, or a command that exposes the behavior. Use a separate temporary copy of the pinned context per reviewer for repro files and any command that may write files. This applies to both the initial reproduction and the primary reviewer's verification. Record the exact command, any setup needed to rerun it, the observed output, and the expected result.
+3. The primary reviewer reruns findings submitted by others against the pinned snapshot. For their own findings, they reuse results from the same snapshot and test configuration when those results establish the failure and its cause. They rerun when further evidence is needed. Keep a finding only if the run shows a failure that violates the expected behavior and the selected change explains the failure. Compare with the pinned before snapshot when needed to establish attribution. Merge findings with the same root cause.
 
 ## Run ablations
 
@@ -41,11 +47,11 @@ An explicit review-only request limits this workflow to findings. If the user as
 2. Establish a baseline with the smallest repository-native checks that cover the changed behavior. Reuse existing results for identical content and check configuration. Record pre-existing failures. Trace the callers and requirements affected by each candidate because unchanged tests prove only the behavior they cover. If required validation cannot run, report the candidate as unverified and leave it unapplied.
 3. Test one candidate at a time:
    - State the hypothesis: what can be removed, what replaces it, and which behavior must remain.
-   - Apply the smallest removal or replacement in the experiment tree, then run the baseline and focused checks and inspect affected callers.
+   - Apply the smallest removal or replacement in the experiment tree, then run the baseline and focused checks and inspect affected callers. Include adversarial repros that cover behavior touched by the candidate and compare their results with the baseline.
    - Keep the ablation only when required behavior remains, no new failure appears, and production code, dependencies, or design concepts decrease without shifting hidden complexity into callers. If the result fails or remains uncertain, reverse only that experiment's hunks.
 4. Treat each accepted ablation as the next baseline. Before transferring accepted hunks from a temporary copy, recheck the recorded index and worktree state. Apply them only when they still match and preserve intervening edits; otherwise report the unapplied candidate.
 5. Inspect the complete task-owned diff. Reuse passing checks that cover the final content and rerun only when later changes, failures, or unresolved concerns invalidate them. Leave the index and Git history unchanged unless the user asks otherwise.
 
 ## Report
 
-Report the pinned scope and keep `Design`, `Standards`, `Spec`, and `Ponytail` separate. For each ablation, list its result, evidence, and net reduction. Include final checks and Git state. If no candidate passes, leave the code unchanged.
+Report the pinned scope and keep `Design`, `Standards`, `Spec`, `Ponytail`, and `Adversarial` separate. For each verified adversarial finding, give the repro command and setup, actual and expected results, and how the change caused the failure. If none survive, report zero verified adversarial findings and any limits on verification. For each ablation, list its result, evidence, and net reduction. Include final checks and Git state. If no candidate passes, leave the code unchanged.
