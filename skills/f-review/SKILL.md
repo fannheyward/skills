@@ -1,13 +1,13 @@
 ---
 name: f-review
-description: Review selected changes, verify failures through adversarial review, and remove unnecessary abstractions through ablation experiments.
+description: Review selected changes, reproduce failures through adversarial review, and verify code cleanup and simplifications through ablation.
 disable-model-invocation: true
 argument-hint: "[commit | range | staged | unstaged]"
 ---
 
 # f-review
 
-Review one pinned change set with the `codebase-design`, `code-review`, and `ponytail-review` skills. Run an adversarial pass before applying any simplifications that an ablation shows are safe.
+Review one pinned change set with the `codebase-design`, `code-review`, and `ponytail-review` skills. Run adversarial review before testing cleanup and simplification candidates through ablation.
 
 Invocation arguments, if any: $ARGUMENTS
 
@@ -33,7 +33,12 @@ An explicit review-only request limits this workflow to findings. If the user as
    - Read its `DESIGN-IT-TWICE.md` only when the user requests alternative interfaces. Any delegation remains subject to the active agent policy.
 3. Use the user's request as the spec when it states the required behavior. Otherwise, search issue references and relevant repository specs with available tools. A missing issue-tracker setup file does not block review. If no source is available, mark Spec as unavailable and continue the supported axes.
 4. Keep the original worktree, Git index, and pinned snapshot read-only during review. Use parallel Standards and Spec reviews when the active agent policy permits, respecting its role and concurrency limits. If a referenced skill or independent agent is unavailable, disclose the missing stage and perform the supported review in the primary agent; do not claim an independent pass or install tooling to obtain one.
-5. Keep the Standards, Spec, Ponytail, and Design findings separate. Use only unnecessary complexity introduced by the selected change set as ablation candidates. Exclude explicit requirements and behavior needed for correctness, security, compatibility, accessibility, or data-loss prevention. Report design changes beyond this scope as recommendations.
+5. In the Ponytail pass, compare code introduced by the selected changes with nearby code and identify cleanup candidates.
+   - Flag comments that repeat the code or conflict with local conventions. Preserve rationale and tool directives.
+   - Flag redundant checks and exception handlers where the caller or type already guarantees the condition.
+   - Flag casts to `any` that bypass type errors and can be replaced with the correct type or narrowing.
+   - Flag nesting that an early return would make easier to follow.
+6. Keep the Standards, Spec, Ponytail, and Design findings separate. Use only cleanup and simplification candidates introduced by the selected change set for ablation. Exclude explicit requirements and behavior needed for correctness, security, compatibility, accessibility, or data-loss prevention. Report design changes beyond this scope as recommendations.
 
 ## Run adversarial review
 
@@ -48,10 +53,12 @@ An explicit review-only request limits this workflow to findings. If the user as
 3. Test one candidate at a time:
    - State the hypothesis: what can be removed, what replaces it, and which behavior must remain.
    - Apply the smallest removal or replacement in the experiment tree, then run the baseline and focused checks and inspect affected callers. Include adversarial repros that cover behavior touched by the candidate and compare their results with the baseline.
-   - Keep the ablation only when required behavior remains, no new failure appears, and production code, dependencies, or design concepts decrease without shifting hidden complexity into callers. If the result fails or remains uncertain, reverse only that experiment's hunks.
+   - Keep the ablation only when it preserves required behavior, introduces no new failure, and yields a concrete reduction in redundant code, dependencies, design concepts, control-flow nesting, or unsafe casts without shifting complexity into callers. If the result fails or remains uncertain, reverse only that experiment's hunks.
 4. Treat each accepted ablation as the next baseline. Before transferring accepted hunks from a temporary copy, recheck the recorded index and worktree state. Apply them only when they still match and preserve intervening edits; otherwise report the unapplied candidate.
 5. Inspect the complete task-owned diff. Reuse passing checks that cover the final content and rerun only when later changes, failures, or unresolved concerns invalidate them. Leave the index and Git history unchanged unless the user asks otherwise.
 
 ## Report
 
 Report the pinned scope and keep `Design`, `Standards`, `Spec`, `Ponytail`, and `Adversarial` separate. For each verified adversarial finding, give the repro command and setup, actual and expected results, and how the change caused the failure. If none survive, report zero verified adversarial findings and any limits on verification. For each ablation, list its result, evidence, and net reduction. Include final checks and Git state. If no candidate passes, leave the code unchanged.
+
+The cleanup checks are adapted from Cursor's deslop skill. [Upstream source](https://github.com/cursor/plugins/blob/41e400932eca14f289e7db717a70455256b6d388/cursor-team-kit/skills/deslop/SKILL.md) and [MIT license](LICENSE.deslop).

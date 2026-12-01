@@ -1,6 +1,6 @@
 interface:
   display_name: "f-review"
-  short_description: "Adversarial review and simplification through ablation"
-  default_prompt: "Use $f-review to review the selected changes, reproduce failures, and verify simplifications through ablation."
+  short_description: "Adversarial review and code cleanup through ablation"
+  default_prompt: "Use $f-review to review the selected changes, reproduce failures, and verify code cleanup through ablation."
 policy:
   allow_implicit_invocation: false
