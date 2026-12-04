@@ -1,0 +1,6 @@
+interface:
+  display_name: "f-prune-instructions"
+  short_description: "Prune agent instructions through blinded task trials"
+  default_prompt: "Use $f-prune-instructions to audit this repository's agent-facing text."
+policy:
+  allow_implicit_invocation: false

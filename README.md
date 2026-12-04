@@ -4,6 +4,7 @@ Personal agent skills for agents.
 
 ## Available Skills
 
+- [`f-prune-instructions`](skills/f-prune-instructions): Replace enforceable agent instructions with checks and prune judgment calls through blinded task trials.
 - [`f-ui-find-icon`](skills/f-ui-find-icon): Reuse a matching project icon or find one from Remix Icon and Phosphor Icons.
 - [`f-optimize-agents-md`](skills/f-optimize-agents-md): Audit and optimize AGENTS.md instruction hierarchies with progressive disclosure. Based on <https://www.aihero.dev/a-complete-guide-to-agents-md>.
 - [`f-git-push-lease`](skills/f-git-push-lease): Safely push a Git branch and use lease protection for forced updates.

@@ -6,6 +6,7 @@
   },
   "repository": "https://github.com/fannheyward/skills",
   "skills": [
+    "./skills/f-prune-instructions",
     "./skills/f-review",
     "./skills/f-delete-comment",
     "./skills/f-eli5",
