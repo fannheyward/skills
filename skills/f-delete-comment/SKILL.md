@@ -14,7 +14,7 @@ Review every code comment in the requested scope. If no scope is given, review t
 | Category | What the comment does | Action |
 | --- | --- | --- |
 | Tautology | Repeats what is already visible in the code. | Delete it. |
-| Excuse | Justifies a workaround that still needs fixing. | File or reuse an issue for the underlying problem, then delete the comment. |
+| Excuse | Justifies a workaround that still needs fixing. | Reuse an existing issue or create one when authorized. Delete the comment only after the issue records the rationale. |
 | Stale | Refers to code or implementation details that no longer apply. | Delete it. |
 | Decision Record | Explains an important, non-obvious decision. | Move the decision and its rationale into an architecture decision record (ADR), then delete the comment. |
 

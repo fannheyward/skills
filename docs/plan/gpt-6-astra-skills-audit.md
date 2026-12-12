@@ -56,5 +56,5 @@ Codex 的 `policy.allow_implicit_invocation: false` 禁止隐式调用，保留�
 - [f-git-push-lease](../../skills/f-git-push-lease/SKILL.md)
 - [f-optimize-agents-md](../../skills/f-optimize-agents-md/SKILL.md)
 - [f-squash-commits](../../skills/f-squash-commits/SKILL.md)
-- [f-ui-find-icon](../../skills/f-ui-find-icon/SKILL.md)
+- [f-ui-find-icon](https://github.com/fannheyward/skills/blob/5728d0f727d3f848c89311df24f3bb6632290443/skills/f-ui-find-icon/SKILL.md)
 - [目录](../../README.md)
