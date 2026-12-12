@@ -1,0 +1,6 @@
+interface:
+  display_name: "f-prune-tests"
+  short_description: "Prune redundant tests while preserving gates and releases"
+  default_prompt: "Use $f-prune-tests to review every test and delete redundant or implementation-only cases while preserving gates, packaging, and release checks."
+policy:
+  allow_implicit_invocation: false

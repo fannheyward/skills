@@ -4,6 +4,7 @@ Personal agent skills for agents.
 
 ## Available Skills
 
+- [`f-prune-tests`](skills/f-prune-tests): Delete redundant and implementation-only tests while preserving product behavior, logic invariants, gates, and release checks.
 - [`f-prune-instructions`](skills/f-prune-instructions): Replace enforceable agent instructions with checks and prune judgment calls through blinded task trials.
 - [`f-optimize-agents-md`](skills/f-optimize-agents-md): Audit and optimize AGENTS.md instruction hierarchies with progressive disclosure. Based on <https://www.aihero.dev/a-complete-guide-to-agents-md>.
 - [`f-squash-commits`](skills/f-squash-commits): Rebase the current branch onto its integration branch and combine its commits into one.
