@@ -1,6 +1,6 @@
 ---
 name: f-unslop
-description: Cut AI tells when drafting or editing prose.
+description: Cut AI tells from any writing.
 ---
 
 # f-unslop
@@ -17,12 +17,17 @@ Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 10. Don't force ideas into threes.
 11. One name per thing. Repeat it.
 12. No "from X to Y" unless X and Y sit on a real scale.
+13. No em dashes, en dashes, or hyphens used as dashes, and no parentheses in their place. Use a period or a comma.
+14. A colon goes before a list or an example, never mid-sentence as a connector.
 15. Don't bold every proper noun or acronym.
 16. No bold label and colon that restates its line ("**Performance:** Performance improved..."). A bold lead-in that ends in a period and adds new detail is fine.
+17. Sentence case headings.
 18. No decorative emojis.
+19. Straight quotes.
 20. No chatbot phrases ("I hope this helps!", "Let me know if...").
 22. No praise or agreement openers. Respond directly.
 23. Cut filler. "In order to" becomes "to". Delete "it is important to note that".
+24. One hedge at most: "may".
 25. No generic conclusions. State specific plans or facts.
 26. No abstract metaphor nouns: substrate, wedge, vector, nexus, primitive, harness, surface, scaffolding, paradigm, ratchet, north star, flywheel. Use the concrete word.
 27. Say what it does, not how it feels. Name the mechanism or the number. Cut a sentence that could appear unchanged in another project's docs.
@@ -33,4 +38,4 @@ Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 32. No metaphor, aphorism, personified code, or figurative verb where a literal phrase exists.
 33. Write whole sentences with their articles and verbs. Spell out arrows and abbreviations.
 
-Adapted from [unslop](https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md).
+Adapted from <https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md>.
