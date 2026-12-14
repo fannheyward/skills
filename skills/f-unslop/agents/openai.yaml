@@ -1,2 +1,6 @@
+interface:
+  display_name: "f-unslop"
+  short_description: "Remove common signs of AI writing"
+  default_prompt: "Use $f-unslop to remove AI clichés from this draft while preserving its meaning and tone."
 policy:
   allow_implicit_invocation: true
