@@ -7,7 +7,7 @@ argument-hint: "[commit | range | staged | unstaged]"
 
 # f-review
 
-Review one pinned change set with the `codebase-design`, `code-review`, and `ponytail-review` skills. Run adversarial review before testing cleanup and simplification candidates through ablation.
+Review one pinned change set with the `codebase-design` and `code-review` skills. Run adversarial review before testing cleanup and simplification candidates through ablation.
 
 Invocation arguments, if any: $ARGUMENTS
 
@@ -25,7 +25,7 @@ An explicit review-only request limits this workflow to findings. If the user as
 
 ## Review before editing
 
-1. Run the `code-review` skill for Standards and Spec, the `ponytail-review` skill for unnecessary complexity, and a Design pass using the `codebase-design` skill against the pinned snapshot. Pass the recorded commands, revisions, paths, and file contents to every pass. These override each skill's default diff selection, including the `<fixed-point>...HEAD` command in `code-review`.
+1. Use `code-review` for Standards and Spec, `codebase-design` for Design, and the Cleanup checks below. Pass the recorded commands, revisions, paths, and file contents to every pass. These override each skill's default diff selection, including the `<fixed-point>...HEAD` command in `code-review`.
 2. For Design, read the installed `codebase-design` skill and use its vocabulary and principles to assess interface complexity, depth, locality, seam placement, adapter variation, and testability. Each finding must identify the affected module, concrete caller or test evidence, and whether the problem was introduced by the selected changes or already existed.
    - Inspect the pinned repository context for shallow modules and deletion candidates, starting with the changed modules and their callers. Look for interfaces nearly as complex as their implementations and pass-through modules that hide little complexity.
    - Apply the deletion test to each candidate before proposing removal. Explain whether deleting it makes complexity vanish or makes that complexity reappear across callers. Record candidates whose removal reduces total complexity and the evidence for retaining modules that earn their keep.
@@ -33,12 +33,14 @@ An explicit review-only request limits this workflow to findings. If the user as
    - Read its `DESIGN-IT-TWICE.md` only when the user requests alternative interfaces. Any delegation remains subject to the active agent policy.
 3. Use the user's request as the spec when it states the required behavior. Otherwise, search issue references and relevant repository specs with available tools. A missing issue-tracker setup file does not block review. If no source is available, mark Spec as unavailable and continue the supported axes.
 4. Keep the original worktree, Git index, and pinned snapshot read-only during review. Use parallel Standards and Spec reviews when the active agent policy permits, respecting its role and concurrency limits. If a referenced skill or independent agent is unavailable, disclose the missing stage and perform the supported review in the primary agent; do not claim an independent pass or install tooling to obtain one.
-5. In the Ponytail pass, compare code introduced by the selected changes with nearby code and identify cleanup candidates.
+5. For Cleanup, compare the changed code with nearby code and trace its callers.
+   - Flag unused code and unnecessary abstractions, wrappers, or options. Identify duplicate implementations of the same rule.
+   - Prefer an existing repository helper, standard library function, or native API when it preserves required behavior. Name the replacement and show where it fits.
    - Flag comments that repeat the code or conflict with local conventions. Preserve rationale and tool directives.
    - Flag redundant checks and exception handlers where the caller or type already guarantees the condition.
    - Flag casts to `any` that bypass type errors and can be replaced with the correct type or narrowing.
    - Flag nesting that an early return would make easier to follow.
-6. Keep the Standards, Spec, Ponytail, and Design findings separate. Use only cleanup and simplification candidates introduced by the selected change set for ablation. Exclude explicit requirements and behavior needed for correctness, security, compatibility, accessibility, or data-loss prevention. Report design changes beyond this scope as recommendations.
+6. Support each finding with a concrete example from the pinned snapshot and explain its impact. Use only cleanup and simplification candidates introduced by the selected change set for ablation. Exclude explicit requirements and behavior needed for correctness, security, compatibility, accessibility, or data-loss prevention. Report design changes beyond this scope as recommendations.
 
 ## Run adversarial review
 
@@ -53,12 +55,12 @@ An explicit review-only request limits this workflow to findings. If the user as
 3. Test one candidate at a time:
    - State the hypothesis: what can be removed, what replaces it, and which behavior must remain.
    - Apply the smallest removal or replacement in the experiment tree, then run the baseline and focused checks and inspect affected callers. Include adversarial repros that cover behavior touched by the candidate and compare their results with the baseline.
-   - Keep the ablation only when it preserves required behavior, introduces no new failure, and yields a concrete reduction in redundant code, dependencies, design concepts, control-flow nesting, or unsafe casts without shifting complexity into callers. If the result fails or remains uncertain, reverse only that experiment's hunks.
+   - Keep the ablation only when it preserves required behavior, validation, and readability, introduces no new failure, and yields a concrete reduction in redundant code, dependencies, design concepts, control-flow nesting, or unsafe casts without shifting complexity into callers. If the result fails or remains uncertain, reverse only that experiment's hunks.
 4. Treat each accepted ablation as the next baseline. Before transferring accepted hunks from a temporary copy, recheck the recorded index and worktree state. Apply them only when they still match and preserve intervening edits; otherwise report the unapplied candidate.
 5. Inspect the complete task-owned diff. Reuse passing checks that cover the final content and rerun only when later changes, failures, or unresolved concerns invalidate them. Leave the index and Git history unchanged unless the user asks otherwise.
 
 ## Report
 
-Report the pinned scope and keep `Design`, `Standards`, `Spec`, `Ponytail`, and `Adversarial` separate. For each verified adversarial finding, give the repro command and setup, actual and expected results, and how the change caused the failure. If none survive, report zero verified adversarial findings and any limits on verification. For each ablation, list its result, evidence, and net reduction. Include final checks and Git state. If no candidate passes, leave the code unchanged.
+Report the pinned scope and keep `Design`, `Standards`, `Spec`, `Cleanup`, and `Adversarial` separate. For each verified adversarial finding, give the repro command and setup, actual and expected results, and how the change caused the failure. If none survive, report zero verified adversarial findings and any limits on verification. For each ablation, list its result, evidence, and net reduction. Include final checks and Git state. If no candidate passes, leave the code unchanged.
 
-The cleanup checks are adapted from Cursor's deslop skill. [Upstream source](https://github.com/cursor/plugins/blob/41e400932eca14f289e7db717a70455256b6d388/cursor-team-kit/skills/deslop/SKILL.md) and [MIT license](LICENSE.deslop).
+The guidance on comments, redundant checks, unsafe casts, and nesting is adapted from Cursor's deslop skill. [Upstream source](https://github.com/cursor/plugins/blob/41e400932eca14f289e7db717a70455256b6d388/cursor-team-kit/skills/deslop/SKILL.md) and [MIT license](LICENSE.deslop).
