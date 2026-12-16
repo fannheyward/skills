@@ -1,0 +1,6 @@
+interface:
+  display_name: "f-correct"
+  short_description: "Prevent recurring agent mistakes in a repository"
+  default_prompt: "Use $f-correct to find recurring mistakes in this repo, prevent them, and verify the fixes against past failures."
+policy:
+  allow_implicit_invocation: false

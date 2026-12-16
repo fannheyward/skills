@@ -1,0 +1,6 @@
+interface:
+  display_name: "f-in-your-own-words"
+  short_description: "Restate the goal and problem before starting work"
+  default_prompt: "Use $f-in-your-own-words to explain my goal and the problem I want to solve before starting work."
+policy:
+  allow_implicit_invocation: true
