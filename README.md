@@ -4,6 +4,8 @@ Personal agent skills for agents.
 
 ## Available Skills
 
+- [`f-in-your-own-words`](skills/f-in-your-own-words): Restate the user's goal and the problem they want to solve before starting work.
+- [`f-correct`](skills/f-correct): Prevent recurring agent mistakes and verify the fix against past failures.
 - [`f-prune-tests`](skills/f-prune-tests): Delete redundant and implementation-only tests while preserving product behavior, logic invariants, gates, and release checks.
 - [`f-prune-instructions`](skills/f-prune-instructions): Replace enforceable agent instructions with checks and prune judgment calls through blinded task trials.
 - [`f-optimize-agents-md`](skills/f-optimize-agents-md): Audit and optimize AGENTS.md instruction hierarchies with progressive disclosure. Based on <https://www.aihero.dev/a-complete-guide-to-agents-md>.

@@ -6,6 +6,8 @@
   },
   "repository": "https://github.com/fannheyward/skills",
   "skills": [
+    "./skills/f-in-your-own-words",
+    "./skills/f-correct",
     "./skills/f-prune-tests",
     "./skills/f-prune-instructions",
     "./skills/f-review",
